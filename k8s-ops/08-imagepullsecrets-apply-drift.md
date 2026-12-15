@@ -5,7 +5,7 @@
 ### 가. 추진 배경
 
 1) Kubernetes(CRI-O 런타임) 기반 고객사 환경에서 내부 컨테이너 레지스트리(무인증·익명 Pull 허용)를 연동해 다수의 마이크로서비스 파드를 운영
-2) 불필요해진 `imagePullSecrets` 설정을 매니페스트에서 제거하고 `kubectl apply`로 재배포하는 과정에서 장애 발생
+2) 레지스트리 접속 자격증명이 변경되면서, 기존 `imagePullSecrets`(구 자격증명 포함)를 고객사 전체 프로젝트에서 일괄 제거하기로 하고 `kubectl apply`로 재배포하는 과정에서 장애 발생
 
 ### 나. 증상
 
@@ -15,8 +15,9 @@
 ### 다. 원인 (추정)
 
 1) `apply`(3-Way Merge `PATCH`)가 매니페스트에서 제거한 `imagePullSecrets` 리스트 필드를 Live 스펙에서 삭제하지 못하고 잔존시킨 것으로 추정
-2) 무인증 레지스트리임에도 kubelet이 잔존한 `imagePullSecrets` 기반으로 인증 정보를 실어 풀을 요청하고, 레지스트리가 이를 거부
-3) `last-applied-configuration`까지는 확인하지 못했고, `replace`(`PUT` 전체 교체)로 해결된 점에서 역으로 추정한 원인
+2) 잔존한 `imagePullSecrets`의 Secret에는 변경 전 구 자격증명이 들어 있었고, 무인증 레지스트리임에도 kubelet이 이를 실어 풀을 요청해 레지스트리가 거부한 것으로 추정
+3) 일괄 제거 과정에서 일부 프로젝트의 제거가 누락되었을 가능성도 있으나 확정하지 못함
+4) `last-applied-configuration`까지는 확인하지 못했고, `replace`(`PUT` 전체 교체)로 해결된 점에서 역으로 추정한 원인
 
 ## 2. 원인 좁혀가기
 

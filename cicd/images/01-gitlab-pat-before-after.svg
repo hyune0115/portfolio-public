@@ -35,7 +35,7 @@
 
   <rect x="20" y="170" width="150" height="44" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
   <text x="95" y="189" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1e3a8a">부트스트랩 계정</text>
-  <text x="95" y="205" text-anchor="middle" font-size="9" fill="#1e40af">단기 발급, 즉시 파기</text>
+  <text x="95" y="205" text-anchor="middle" font-size="9" fill="#1e40af">설치 시 토큰 발급</text>
 
   <line x1="170" y1="192" x2="230" y2="192" stroke="#334155" stroke-width="1.4" marker-end="url(#a1)"/>
 

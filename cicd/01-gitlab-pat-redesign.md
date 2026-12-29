@@ -1,5 +1,8 @@
 # GitLab Project Access Token 기반 인증 재설계
 
+> 이 문서의 프로젝트 생성 · 토큰 발급 방식은 이후 신규 GitLab 서버 이전에 맞춰 다시 설계했습니다.
+> 설치 스크립트에 남아 있던 상위 토큰을 제거한 과정은 [후속 작업](04-gitlab-migration-install-token-redesign.md)에 정리했습니다.
+
 ## 1. 배경
 
 ### 가. 현행 업데이트 구조
@@ -16,7 +19,7 @@
 ### 가. 보안 격리
 1) **피해 범위 최소화**: 토큰 1건 유출 시 영향 범위를 전 프로젝트 → 1개 프로젝트로 축소, 해당 프로젝트 토큰만 즉시 폐기·재발급
 2) **권한 최소화**: 권한을 `write_repository`(push) / `read_repository`(pull)로 한정, 관리 API·타 프로젝트 접근 권한 제거
-3) **노출 경로 정리**: k8s secret 이전 및 git 인증정보 로컬 디스크 미저장으로 평문 자격증명 노출 경로 축소
+3) **노출 경로 정리**: k8s secret 이전 및 git URL·config에 인증정보 미기록으로 평문 자격증명 노출 경로 축소
 
 ### 나. 운영 추적성
 1) **감사 가능성**: 프로젝트-토큰 1:1 매핑으로 push 주체 구분
@@ -61,10 +64,10 @@
 
 ```
 Ansible 컨트롤 노드 + 부트스트랩 토큰
-  (상위 토큰: 발급 전용, 그룹 Maintainer/Owner, api scope — 구축/재발급 시점에만 주입)
+  (상위 토큰: 발급 전용, 그룹 Maintainer/Owner, api scope — 설치 스크립트에 보관, 후속 작업에서 제거)
              │
              │  POST /projects/:id/access_tokens
-             │  (파일 미경유 — 메모리 → Secret 직접 생성)
+             │  (컨트롤 노드에 0600 파일로 저장 → Secret 생성)
              ▼
 K8s Secret (RBAC 최소화, 프로젝트별 push PAT 개별 발급)
              │  GIT_ASKPASS 국소 주입 (URL·config·로그·argv에 토큰 미기록)

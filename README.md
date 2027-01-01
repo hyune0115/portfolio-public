@@ -48,6 +48,7 @@
 - **[NAC ARP 갱신과 Ingress IP 충돌 분석 및 패킷 레벨 장애 해결](network/01-nac-arp-mac-floating-conflict.md)** — tcpdump 패킷 덤프 기반 원인 후보 배제로 L2/L3 충돌 규명, MetalLB 도입으로 근본 해결
 - **[멀티 NIC 환경 Calico BGP 라우팅 결함 분석 및 명시적 인터페이스 격리](network/04-calico-multi-nic-bgp-node-ip-misdetection.md)** — CNI의 암묵적 인터페이스 선택 결함을 분석하고 명시적 CIDR 바인딩으로 라우팅 경로 정상화
 - **[커널–애플리케이션 IPv6 불일치에 따른 소켓 바인딩 장애 분석 및 IPv4 단일 스택 표준화](network/05-ipv6-disable-app-bind-failure.md)** — 커널 비활성화와 앱 설정 불일치로 인한 크래시 규명, 배포 스펙 IPv4 단일 스택 통일로 재발 차단
+- **[망연계 구간 421 Misdirected Request — 업스트림 SNI 누락 분석 및 해결](network/07-multi-proxy-421-sni-mismatch.md)** — 커스텀 로그 구간 격리와 패킷 분석으로 업스트림 SNI 누락 확인 및 해결
 - **[Loki 멀티라인 대용량 로그 유실(Drop) 구조적 원인 분석 및 Ingestion Throttling 최적화](monitoring/04-loki-log-drop-rate-limit-tuning.md)** — 멀티라인 스택 트레이스의 Ingestion 쿼터 초과 구조 규명 및 버퍼/Rate Limit 최적화로 유실 차단
 - **[K8s MariaDB TCP Probe로 인한 Aborted Connection 병목 해결 및 최소권한 보안 개선](db/02-mariadb-healthcheck-probe-tcp-abort.md)** — 불완전 핸드셰이크를 exec probe로 전환해 소켓 병목을 해결하고, root 사용 관행을 최소권한 전용 계정으로 개선
 - **[글로벌 Root CA 전환에 따른 PKI 인증 체인 결함 해결 (Cross-Signing 적용)](security/04-ssl-ca-root-transition-pki-error.md)** — 신·구 Root CA 간 교차 서명(Cross-Signing) 체인 구성으로 레거시 호환성 보장 및 TLS 통신 단절 방지
@@ -59,7 +60,7 @@
 | 도메인 | 주요 기술 스택 | 핵심 주제 및 트러블슈팅 사례 | 디렉터리 |
 | :--- | :--- | :--- | :---: |
 | **Kubernetes & OS** | Kubernetes, Linux, kubeadm, CRI-O | • cgroup v2 JVM OOM 근본원인 규명<br>• kube-apiserver HA 다중 파생 장애 규명 및 해결<br>• NDM 메모리 누수 해결 | [`k8s-ops/`](k8s-ops/) |
-| **Networking & Ingress** | Calico, Traefik, IPVS/iptables, ARP | • NAC ARP 충돌 원인 규명 및 MetalLB 전환<br>• 멀티 NIC BGP Node IP 오선택 구조 결함 해결<br>• kube-proxy IPVS Deprecated 대응 iptables 전환 | [`network/`](network/) |
+| **Networking & Ingress** | Calico, Traefik, Nginx, TLS/SNI, IPVS/iptables, ARP | • NAC ARP 충돌 원인 규명 및 MetalLB 전환<br>• 멀티 NIC BGP Node IP 오선택 구조 결함 해결<br>• kube-proxy IPVS Deprecated 대응 iptables 전환<br>• 망연계 구간 421 오류의 업스트림 SNI 누락 분석·해결 | [`network/`](network/) |
 | **Security & Compliance** | CSAP, Kyverno, kube-bench, PKI | • CSAP 보안 취약점 전수 진단·조치 및 자동화<br>• 글로벌 Root CA 전환 Cross-Signing 대응 | [`security/`](security/) |
 | **IaC & CI/CD** | Ansible, ArgoCD, GitLab, Harbor, Helm | • 클러스터 구성 자동화 4-Tier 리팩토링으로 설치 시간 평균 20% 단축<br>• 부트스트랩 도구 전환(Kubespray → kubeadm)으로 업그레이드 시간 75.6% 단축<br>• ArgoCD-GitLab 연쇄 장애 근본원인 규명 및 해결<br>• 신규 GitLab 서버 이전에 따른 설치 토큰 구조 재설계 | [`iac/`](iac/)<br>[`cicd/`](cicd/) |
 | **Observability & DR** | Prometheus, Loki, Alloy, Velero | • Promtail → Alloy 에이전트 마이그레이션<br>• Loki Ingestion Rate Limit 튜닝 및 S3 전환<br>• Redis Replica 기반 Diskless 원격 백업 구현 | [`monitoring/`](monitoring/)<br>[`backup/`](backup/) |

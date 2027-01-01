@@ -12,7 +12,7 @@
 2) `tcpdump`·Wireshark 분석으로 업스트림 Client Hello에 SNI가 없음을 확인
 3) Nginx는 기본값(`proxy_ssl_server_name off`)에서 업스트림에 SNI를 보내지 않음 — 망연계 프록시의
    SNI·Host 정합성 검사가 421의 원인인 것으로 추정
-![업스트림 SNI 전달 전후](images/07-multi-proxy-421-sni-mismatch.svg)
+![업스트림 SNI 전달 전후](images/01-multi-proxy-421-sni-mismatch.svg)
 
 ## 3. AS-IS / TO-BE 비교
 

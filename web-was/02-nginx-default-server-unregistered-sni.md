@@ -9,7 +9,7 @@
 1) 프록시 서버 업데이트 과정에서 기본 서버 설정(`default.conf`)이 사라짐
 2) `server_name`이 일치하지 않는 요청은 기본 서버(미지정 시 첫 번째 블록)가 처리
 
-![기본 서버 설정 유무에 따른 미등록 SNI 처리](images/08-nginx-default-server-unregistered-sni.svg)
+![기본 서버 설정 유무에 따른 미등록 SNI 처리](images/02-nginx-default-server-unregistered-sni.svg)
 
 ## 3. AS-IS / TO-BE 비교
 
